@@ -5,6 +5,7 @@
     "moduleResolution": "Bundler",
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "types": ["node"],
     "paths": {
@@ -16,5 +17,11 @@
       "@aqtools/codex": ["./packages/codex/src/index.ts"],
       "@aqtools/rules": ["./packages/rules/src/index.ts"]
     }
-  }
+  },
+  "exclude": [
+    "experiments/cases/**",
+    "experiments/results/**",
+    "experiments/.cache/**",
+    "**/node_modules/**"
+  ]
 }

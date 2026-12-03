@@ -1,0 +1,31 @@
+{
+  "name": "@aquarius/experiments",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "exp:probe": "tsx runner/probe.ts",
+    "exp:run": "tsx runner/cli.ts run",
+    "exp:grade": "tsx runner/cli.ts grade",
+    "exp:regrade": "tsx runner/cli.ts regrade",
+    "exp:sync-slides": "tsx runner/sync-slides.ts"
+  },
+  "devDependencies": {
+    "@aqtools/antigravity": "workspace:*",
+    "@aqtools/aqfmt": "workspace:*",
+    "@aqtools/aqlint": "workspace:*",
+    "@aqtools/codex": "workspace:*",
+    "@aqtools/core": "workspace:*",
+    "@aqtools/rules": "workspace:*",
+    "@biomejs/biome": "2.6.9",
+    "@eslint/js": "9.39.5",
+    "@types/node": "24.13.6",
+    "eslint": "9.39.5",
+    "oxfmt": "0.76.0",
+    "oxlint": "1.91.0",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.0.1"
+  }
+}

@@ -366,5 +366,6 @@ $RECYCLE.BIN/
 
 ###
 
-docs/specs/
 demo/
+experiments/.cache/
+experiments/node_modules/

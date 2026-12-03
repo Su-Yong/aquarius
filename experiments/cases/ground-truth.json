@@ -1,0 +1,379 @@
+[
+  {
+    "caseId": "lint-01",
+    "kind": "lint",
+    "directory": "cases/lint/lint-01",
+    "ruleId": "contracts/no-input-mutation",
+    "target": "target.ts",
+    "options": {
+      "allowOwnershipTransfer": false
+    },
+    "category": "semantic",
+    "positive": true,
+    "lineRange": [
+      2,
+      3
+    ]
+  },
+  {
+    "caseId": "lint-02",
+    "kind": "lint",
+    "directory": "cases/lint/lint-02",
+    "ruleId": "contracts/no-input-mutation",
+    "target": "target.ts",
+    "options": {
+      "allowOwnershipTransfer": false
+    },
+    "category": "semantic",
+    "positive": true,
+    "lineRange": [
+      2,
+      3
+    ]
+  },
+  {
+    "caseId": "lint-03",
+    "kind": "lint",
+    "directory": "cases/lint/lint-03",
+    "ruleId": "contracts/no-input-mutation",
+    "target": "target.ts",
+    "options": {
+      "allowOwnershipTransfer": false
+    },
+    "category": "semantic",
+    "positive": false,
+    "lineRange": [
+      2,
+      3
+    ]
+  },
+  {
+    "caseId": "lint-04",
+    "kind": "lint",
+    "directory": "cases/lint/lint-04",
+    "ruleId": "contracts/no-input-mutation",
+    "target": "target.ts",
+    "options": {
+      "allowOwnershipTransfer": false
+    },
+    "category": "semantic",
+    "positive": false,
+    "lineRange": [
+      2,
+      3
+    ]
+  },
+  {
+    "caseId": "lint-05",
+    "kind": "lint",
+    "directory": "cases/lint/lint-05",
+    "ruleId": "resource/release-on-exit",
+    "target": "target.ts",
+    "options": {
+      "allowOwnershipTransfer": false
+    },
+    "category": "semantic",
+    "positive": true,
+    "lineRange": [
+      8,
+      10
+    ]
+  },
+  {
+    "caseId": "lint-06",
+    "kind": "lint",
+    "directory": "cases/lint/lint-06",
+    "ruleId": "resource/release-on-exit",
+    "target": "target.ts",
+    "options": {
+      "allowOwnershipTransfer": false
+    },
+    "category": "semantic",
+    "positive": true,
+    "lineRange": [
+      7,
+      10
+    ]
+  },
+  {
+    "caseId": "lint-07",
+    "kind": "lint",
+    "directory": "cases/lint/lint-07",
+    "ruleId": "resource/release-on-exit",
+    "target": "target.ts",
+    "options": {
+      "allowOwnershipTransfer": false
+    },
+    "category": "semantic",
+    "positive": false,
+    "lineRange": [
+      7,
+      12
+    ]
+  },
+  {
+    "caseId": "lint-08",
+    "kind": "lint",
+    "directory": "cases/lint/lint-08",
+    "ruleId": "error/no-failure-as-success",
+    "target": "target.ts",
+    "options": {},
+    "category": "semantic",
+    "positive": true,
+    "lineRange": [
+      6,
+      7
+    ]
+  },
+  {
+    "caseId": "lint-09",
+    "kind": "lint",
+    "directory": "cases/lint/lint-09",
+    "ruleId": "error/no-failure-as-success",
+    "target": "target.ts",
+    "options": {},
+    "category": "semantic",
+    "positive": true,
+    "lineRange": [
+      5,
+      6
+    ]
+  },
+  {
+    "caseId": "lint-10",
+    "kind": "lint",
+    "directory": "cases/lint/lint-10",
+    "ruleId": "error/no-failure-as-success",
+    "target": "target.ts",
+    "options": {},
+    "category": "semantic",
+    "positive": false,
+    "lineRange": [
+      5,
+      6
+    ]
+  },
+  {
+    "caseId": "lint-11",
+    "kind": "lint",
+    "directory": "cases/lint/lint-11",
+    "ruleId": "architecture/enforce-layer-direction",
+    "target": "domain/bundle.ts",
+    "options": {
+      "layers": {
+        "domain": [
+          "domain/**"
+        ],
+        "web": [
+          "web/**"
+        ]
+      },
+      "allowedDependencies": {
+        "domain": [],
+        "web": [
+          "domain"
+        ]
+      }
+    },
+    "category": "architecture",
+    "positive": true,
+    "lineRange": [
+      1,
+      1
+    ]
+  },
+  {
+    "caseId": "lint-12",
+    "kind": "lint",
+    "directory": "cases/lint/lint-12",
+    "ruleId": "architecture/enforce-layer-direction",
+    "target": "web/bundle.ts",
+    "options": {
+      "layers": {
+        "domain": [
+          "domain/**"
+        ],
+        "web": [
+          "web/**"
+        ]
+      },
+      "allowedDependencies": {
+        "domain": [],
+        "web": [
+          "domain"
+        ]
+      }
+    },
+    "category": "architecture",
+    "positive": false,
+    "lineRange": [
+      1,
+      1
+    ]
+  },
+  {
+    "caseId": "lint-13",
+    "kind": "lint",
+    "directory": "cases/lint/lint-13",
+    "ruleId": "architecture/use-public-entry",
+    "target": "orders/bundle.ts",
+    "options": {
+      "allowDocumentedException": false
+    },
+    "category": "architecture",
+    "positive": true,
+    "lineRange": [
+      1,
+      1
+    ]
+  },
+  {
+    "caseId": "lint-14",
+    "kind": "lint",
+    "directory": "cases/lint/lint-14",
+    "ruleId": "architecture/use-public-entry",
+    "target": "orders/bundle.ts",
+    "options": {
+      "allowDocumentedException": false
+    },
+    "category": "architecture",
+    "positive": false,
+    "lineRange": [
+      1,
+      1
+    ]
+  },
+  {
+    "caseId": "lint-15",
+    "kind": "lint",
+    "directory": "cases/lint/lint-15",
+    "ruleId": "architecture/no-dependency-cycles",
+    "target": "total.ts",
+    "options": {},
+    "category": "architecture",
+    "positive": true,
+    "lineRange": [
+      1,
+      2
+    ],
+    "additionalLocations": [
+      {
+        "target": "unit.ts",
+        "lineRange": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "caseId": "lint-16",
+    "kind": "lint",
+    "directory": "cases/lint/lint-16",
+    "ruleId": "architecture/no-dependency-cycles",
+    "target": "total.ts",
+    "options": {},
+    "category": "architecture",
+    "positive": false,
+    "lineRange": [
+      1,
+      2
+    ]
+  },
+  {
+    "caseId": "fmt-01",
+    "kind": "format",
+    "directory": "cases/format/fmt-01",
+    "ruleId": "control-flow/exit-style",
+    "target": "target.ts",
+    "options": {
+      "prefer": "early-return",
+      "minNestingDepth": 2
+    },
+    "category": "format",
+    "functionName": "priceTicket",
+    "goal": "early-return",
+    "policy": "Use early guard returns for exceptional paths and flatten the nested normal path."
+  },
+  {
+    "caseId": "fmt-02",
+    "kind": "format",
+    "directory": "cases/format/fmt-02",
+    "ruleId": "control-flow/exit-style",
+    "target": "target.ts",
+    "options": {
+      "prefer": "early-return",
+      "minNestingDepth": 2
+    },
+    "category": "format",
+    "functionName": "quoteDelivery",
+    "goal": "early-return",
+    "policy": "Use early guard returns for exceptional paths and flatten the nested normal path."
+  },
+  {
+    "caseId": "fmt-03",
+    "kind": "format",
+    "directory": "cases/format/fmt-03",
+    "ruleId": "expressions/condition-readability",
+    "target": "target.ts",
+    "options": {
+      "prefer": "named-variables",
+      "minClauses": 2
+    },
+    "category": "format",
+    "functionName": "canPublish",
+    "goal": "named-variables",
+    "policy": "Name the compound eligibility condition in a boolean local variable before using it."
+  },
+  {
+    "caseId": "fmt-04",
+    "kind": "format",
+    "directory": "cases/format/fmt-04",
+    "ruleId": "expressions/iteration-style",
+    "target": "target.ts",
+    "options": {
+      "prefer": "imperative"
+    },
+    "category": "format",
+    "functionName": "scaleValues",
+    "goal": "imperative",
+    "policy": "Replace the map pipeline with an imperative loop preserving sparse array semantics."
+  },
+  {
+    "caseId": "fmt-05",
+    "kind": "format",
+    "directory": "cases/format/fmt-05",
+    "ruleId": "control-flow/branch-dispatch",
+    "target": "target.ts",
+    "options": {
+      "pureValueMapping": "switch",
+      "minCases": 3
+    },
+    "category": "format",
+    "functionName": "areaCode",
+    "goal": "switch",
+    "policy": "Use a switch for the pure mapping from the three region names, preserving the fallback."
+  },
+  {
+    "caseId": "fmt-06",
+    "kind": "format",
+    "directory": "cases/format/fmt-06",
+    "ruleId": "structure/organize-blocks",
+    "target": "target.ts",
+    "options": {
+      "reorder": "none",
+      "gap": 0,
+      "groupGap": 1,
+      "minLines": 4,
+      "order": [
+        "validation",
+        "computation",
+        "return"
+      ]
+    },
+    "category": "format",
+    "functionName": "prepareTotal",
+    "goal": "concern-gaps",
+    "policy": "Keep statements in order. Insert one blank line between validation, computation and return; keep adjacent computation statements together."
+  }
+]

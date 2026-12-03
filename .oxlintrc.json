@@ -2,5 +2,6 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "options": {
     "typeAware": true
-  }
+  },
+  "ignorePatterns": ["experiments/cases/**", "experiments/results/**", "experiments/.cache/**"]
 }

@@ -1,0 +1,30 @@
+{
+  "files": ["src/**/*.ts"],
+  "ignore": ["before/**", "after/**", "tests/**"],
+  "ai": {
+    "adapter": "@aqtools/codex",
+    "timeoutMs": 180000,
+    "fileBatchSize": 4,
+    "maxConcurrency": 4,
+    "options": {
+      "serviceTier": "ultrafast",
+      "reasoning": { "effort": "low" }
+    }
+  },
+  "plugins": ["@aqtools/rules"],
+  "preset": [],
+  "rules": {
+    "aquarius/control-flow/exit-style": {
+      "prefer": "early-return",
+      "minNestingDepth": 2
+    },
+    "aquarius/expressions/condition-readability": {
+      "prefer": "named-variables",
+      "minClauses": 3
+    },
+    "aquarius/structure/organize-blocks": {
+      "reorder": "none",
+      "minLines": 4
+    }
+  }
+}

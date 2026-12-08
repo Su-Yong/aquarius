@@ -1,0 +1,19 @@
+{
+  "files": ["src/**/*.ts"],
+  "ignore": ["before/**", "after/**", "tests/**"],
+  "ai": {
+    "adapter": "@aqtools/codex",
+    "timeoutMs": 180000,
+    "options": {
+      "serviceTier": "ultrafast",
+      "reasoning": { "effort": "low" }
+    }
+  },
+  "plugins": ["@aqtools/rules"],
+  "preset": [],
+  "rules": {
+    "aquarius/contracts/no-input-mutation": ["error", { "allowOwnershipTransfer": false }],
+    "aquarius/resource/release-on-exit": ["error", { "allowOwnershipTransfer": false }],
+    "aquarius/error/no-failure-as-success": "error"
+  }
+}

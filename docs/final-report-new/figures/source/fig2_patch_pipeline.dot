@@ -1,0 +1,40 @@
+// Fixed page layout in points. Render with: neato -n2 -Tsvg input.dot
+digraph Aquarius {
+graph [layout=nop2, margin=0, pad=0.03, bgcolor="white", outputorder=nodesfirst];
+node [shape=box, fixedsize=true, color="#383838", fontcolor="#181818", fontname="Pretendard", fontsize=24, penwidth=1.55, margin=0];
+edge [color="#383838",penwidth=1.65,arrowsize=0.85];
+  canvas_start [pos="0.5,558.5!", width=0.01389, height=0.01389, shape=box, label="", style="invis"];
+  canvas_end [pos="1198.5,-0.5!", width=0.01389, height=0.01389, shape=box, label="", style="invis"];
+  before [pos="125.0,500.0!", width=3.19444, height=1.02778, shape=box, label="1  기준선 캡처\n바이트 · 해시 · 권한"];
+  validate [pos="125.0,328.5!", width=3.19444, height=1.06944, shape=box, label="2  패치 문맥 검증\nUnified Diff ±3행"];
+  file [pos="424.0,500.0!", width=3.50000, height=0.94444, shape=box, label="3A  파일 스코프\nreplace"];
+  repair [pos="424.5,340.0!", width=3.68056, height=1.05556, shape=box, label="충돌 파일 1회 복구\n실패 시 원본 유지 (exit 2)", style=filled, fillcolor="#f2f2f2"];
+  partial [pos="756.5,500.0!", width=2.95833, height=0.94444, shape=box, label="부분 적용 계획\n통과 파일 집합"];
+  global [pos="424.0,180.0!", width=3.50000, height=1.05556, shape=box, label="3B  모듈·프로젝트\n다중 파일 변경 계획"];
+  all [pos="747.0,180.0!", width=3.22222, height=1.05556, shape=box, label="전역 원자적 계획\n단일 실패 시 전체 중단"];
+  ready [pos="897.0,339.0!", width=0.11111, height=0.11111, shape=circle, label="", style=filled, fillcolor="#333333"];
+  mode [pos="1055.0,339.0!", width=3.19444, height=1.25000, shape=diamond, label="--check?"];
+  check [pos="1055.5,500.5!", width=3.51389, height=1.09722, shape=box, label="변경 예정 파일 보고\n디스크 쓰기 없이 종료"];
+  disk [pos="1055.5,181.0!", width=3.51389, height=1.05556, shape=box, label="4  원자적 커밋\n검증된 파일 반영", style=filled, fillcolor="#e7eded"];
+  git [pos="667.5,58.0!", width=5.65278, height=1.30556, shape=cylinder, label="Git undo 저장소\n--undo 시 복원 · 후속 편집 시 중단"];
+  before -> validate [pos="e,125.000,367.000 125.000,463.000 125.000,433.667 125.000,404.333 125.000,375.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  validate -> file [pos="e,298.000,500.000 240.000,329.000 249.333,329.000 258.667,329.000 268.000,329.000 268.000,386.000 268.000,443.000 268.000,500.000 275.333,500.000 282.667,500.000 290.000,500.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  validate -> global [pos="e,298.000,180.000 240.000,329.000 249.333,329.000 258.667,329.000 268.000,329.000 268.000,279.333 268.000,229.667 268.000,180.000 275.333,180.000 282.667,180.000 290.000,180.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  file -> partial [pos="e,650.000,500.000 550.000,500.000 580.667,500.000 611.333,500.000 642.000,500.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  label1 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="Pretendard", fontcolor="#222222", pos="598.0,522.08!", label="무충돌"];
+  file -> repair [pos="e,424.000,378.000 424.000,466.000 424.000,439.333 424.000,412.667 424.000,386.000", color="#333333", penwidth=1.7, style=dashed, arrowhead=normal];
+  label2 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="Pretendard", fontcolor="#222222", pos="457.6666666666667,426.08!", label="충돌"];
+  repair -> partial [pos="e,756.000,466.000 557.000,340.000 623.333,340.000 689.667,340.000 756.000,340.000 756.000,379.333 756.000,418.667 756.000,458.000", color="#333333", penwidth=1.7, style=dashed, arrowhead=normal];
+  label3 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="Pretendard", fontcolor="#222222", pos="649.0,363.08!", label="복구 성공"];
+  global -> all [pos="e,631.000,180.000 550.000,180.000 574.333,180.000 598.667,180.000 623.000,180.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  partial -> ready [pos="863.000,500.000 874.333,500.000 885.667,500.000 897.000,500.000 897.000,447.667 897.000,395.333 897.000,343.000", color="#333333", penwidth=1.7, style=solid, arrowhead=none];
+  all -> ready [pos="863.000,180.000 874.333,180.000 885.667,180.000 897.000,180.000 897.000,231.667 897.000,283.333 897.000,335.000", color="#333333", penwidth=1.7, style=solid, arrowhead=none];
+  ready -> mode [pos="e,940.000,339.000 901.000,339.000 911.333,339.000 921.667,339.000 932.000,339.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  mode -> check [pos="e,1055.000,461.000 1055.000,384.000 1055.000,407.000 1055.000,430.000 1055.000,453.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  label4 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="Pretendard", fontcolor="#222222", pos="1078.3333333333333,418.08!", label="예"];
+  mode -> disk [pos="e,1055.000,219.000 1055.000,294.000 1055.000,271.667 1055.000,249.333 1055.000,227.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  label5 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="Pretendard", fontcolor="#222222", pos="1009.0,274.08!", label="아니요"];
+  label6 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="Pretendard", fontcolor="#222222", pos="995.6666666666667,243.08!", label="변경 있음"];
+  disk -> git [pos="e,871.000,58.000 1055.000,143.000 1055.000,114.667 1055.000,86.333 1055.000,58.000 996.333,58.000 937.667,58.000 879.000,58.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  label7 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="Pretendard", fontcolor="#222222", pos="962.0,81.08!", label="전후 상태 기록"];
+}

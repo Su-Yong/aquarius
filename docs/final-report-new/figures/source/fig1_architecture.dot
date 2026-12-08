@@ -1,0 +1,48 @@
+// Fixed page layout in points. Render with: neato -n2 -Tsvg input.dot
+digraph Aquarius {
+graph [layout=nop2, margin=0, pad=0.03, bgcolor="white", outputorder=nodesfirst];
+node [shape=box, fixedsize=true, color="#383838", fontcolor="#181818", fontname="Pretendard", fontsize=24, penwidth=1.55, margin=0];
+edge [color="#383838",penwidth=1.65,arrowsize=0.85];
+  canvas_start [pos="0.5,647.5!", width=0.01389, height=0.01389, shape=box, label="", style="invis"];
+  canvas_end [pos="1198.5,-0.5!", width=0.01389, height=0.01389, shape=box, label="", style="invis"];
+  sandbox [pos="592.0,301.0!", width=5.19444, height=7.91667, shape=box, label="", style=dashed];
+  label1 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=29, fontname="Pretendard SemiBold", fontcolor="#222222", pos="191.0,556.18!", label="호스트 · 공통 코어"];
+  label2 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=29, fontname="Pretendard SemiBold", fontcolor="#222222", pos="592.0,556.18!", label="읽기 전용 격리 경계"];
+  label3 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=29, fontname="Pretendard SemiBold", fontcolor="#222222", pos="1006.0,556.18!", label="호스트 검증 · 반영 계층"];
+  label4 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="JetBrains Mono", fontcolor="#222222", pos="191.0,521.08!", label="@aqtools/core"];
+  label5 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="Pretendard", fontcolor="#222222", pos="592.0,521.08!", label="원본 쓰기 · 외부망 · 부가 도구 차단"];
+  label6 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="Pretendard", fontcolor="#222222", pos="1009.0,521.08!", label="결과 검증 · 허용 범위 내 반영"];
+  label7 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="Pretendard SemiBold", fontcolor="#222222", pos="1009.0,475.08!", label="원본 무수정"];
+  label8 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="Pretendard SemiBold", fontcolor="#222222", pos="1009.0,226.08!", label="원본 쓰기 전담"];
+  ws [pos="193.0,448.5!", width=4.47222, height=1.23611, shape=cylinder, label="원본 작업 공간\n.aqlintrc.json · .aqfmtrc.json", style=filled, fillcolor="#eeeeee"];
+  config [pos="193.0,345.5!", width=4.19444, height=0.98611, shape=box, label="설정 · 규칙 해석\n@aqtools/rules"];
+  policy [pos="193.0,250.5!", width=4.19444, height=0.98611, shape=box, label="PathPolicy\n읽기 범위 / 쓰기 대상"];
+  router [pos="193.0,158.5!", width=4.19444, height=0.98611, shape=box, label="실행 라우터\n파일 배치 / 단일 전역 요청"];
+  progress [pos="193.0,57.5!", width=4.19444, height=0.90278, shape=box, label="잠정 결과 · 진행률 표시"];
+  snap [pos="592.5,397.0!", width=4.45833, height=0.91667, shape=box, label="읽기 전용 스냅샷"];
+  load [pos="592.5,278.0!", width=4.45833, height=1.05556, shape=box, label="2단계 참조 로딩\n요약 → 후보 규칙 원문"];
+  adapter [pos="592.5,156.5!", width=4.45833, height=1.04167, shape=box, label="모델 어댑터\nCodex / Antigravity", style=filled, fillcolor="#eeeeee"];
+  resp [pos="592.5,57.5!", width=4.45833, height=0.90278, shape=box, label="구조화 응답 검사\nJSON 스키마 · 경로"];
+  lint [pos="1009.0,416.0!", width=4.02778, height=0.94444, shape=box, label="aqlint\n위치 · 근거 검증"];
+  report [pos="1009.0,312.5!", width=4.02778, height=0.81944, shape=box, label="터미널 텍스트 / CI JSON"];
+  fmt [pos="1009.0,161.0!", width=4.02778, height=1.05556, shape=box, label="aqfmt\n패치 검증 · 원자적 커밋", style=filled, fillcolor="#e8efed"];
+  undo [pos="1009.0,57.5!", width=4.02778, height=0.90278, shape=box, label="Git 직전 복원 (--undo)"];
+  ws -> config [pos="e,193.000,381.000 193.000,404.000 193.000,399.000 193.000,394.000 193.000,389.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  config -> policy [pos="e,193.000,286.000 193.000,310.000 193.000,304.667 193.000,299.333 193.000,294.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  policy -> router [pos="e,193.000,194.000 193.000,215.000 193.000,210.667 193.000,206.333 193.000,202.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  snap -> load [pos="e,592.000,316.000 592.000,364.000 592.000,350.667 592.000,337.333 592.000,324.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  load -> adapter [pos="e,592.000,194.000 592.000,240.000 592.000,227.333 592.000,214.667 592.000,202.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  adapter -> resp [pos="e,592.000,90.000 592.000,119.000 592.000,112.000 592.000,105.000 592.000,98.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  lint -> report [pos="e,1009.000,342.000 1009.000,382.000 1009.000,371.333 1009.000,360.667 1009.000,350.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  fmt -> undo [pos="e,1009.000,90.000 1009.000,123.000 1009.000,114.667 1009.000,106.333 1009.000,98.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  policy -> snap [pos="e,432.000,397.000 344.000,254.000 354.333,254.000 364.667,254.000 375.000,254.000 375.000,301.667 375.000,349.333 375.000,397.000 391.333,397.000 407.667,397.000 424.000,397.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  router -> adapter [pos="e,432.000,160.000 344.000,160.000 370.667,160.000 397.333,160.000 424.000,160.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  adapter -> progress [pos="e,344.000,58.000 432.000,140.000 417.667,140.000 403.333,140.000 389.000,140.000 389.000,112.667 389.000,85.333 389.000,58.000 376.667,58.000 364.333,58.000 352.000,58.000", color="#333333", penwidth=1.7, style=dashed, arrowhead=normal];
+  resp -> lint [pos="e,864.000,416.000 753.000,58.000 769.667,58.000 786.333,58.000 803.000,58.000 803.000,177.333 803.000,296.667 803.000,416.000 820.667,416.000 838.333,416.000 856.000,416.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  resp -> fmt [pos="e,864.000,161.000 753.000,58.000 769.667,58.000 786.333,58.000 803.000,58.000 803.000,92.333 803.000,126.667 803.000,161.000 820.667,161.000 838.333,161.000 856.000,161.000", color="#333333", penwidth=1.7, style=solid, arrowhead=normal];
+  label9 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="Pretendard", fontcolor="#222222", pos="825.0,439.08!", label="진단"];
+  label10 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="Pretendard", fontcolor="#222222", pos="833.0,183.08!", label="패치"];
+  fmt -> ws [pos="e,32.000,448.000 1154.000,161.000 1162.667,161.000 1171.333,161.000 1180.000,161.000 1180.000,310.333 1180.000,459.667 1180.000,609.000 792.667,609.000 405.333,609.000 18.000,609.000 18.000,555.333 18.000,501.667 18.000,448.000 20.000,448.000 22.000,448.000 24.000,448.000", color="#333333", penwidth=2.6, style=solid, arrowhead=normal];
+  undo -> ws [pos="1154.000,58.000 1162.667,58.000 1171.333,58.000 1180.000,58.000 1180.000,92.333 1180.000,126.667 1180.000,161.000", color="#333333", penwidth=2.6, style=solid, arrowhead=none];
+  label11 [shape=plaintext, fixedsize=true, width=0.01, height=0.01, fontsize=24, fontname="Pretendard SemiBold", fontcolor="#222222", pos="598.0,631.08!", label="원본 쓰기 경로   ·   검증된 패치 반영 / 바이트 일치 시 직전 복원"];
+}

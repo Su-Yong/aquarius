@@ -3,33 +3,46 @@ slide: 10
 id: extensibility-ux
 section: 기능 명세
 title: 규칙 등록, 설정 추출, 어댑터 교체
-subtitle: 프로젝트 정책과 실행 모델 환경을 분리한 확장 구조
+subtitle: 프로젝트별 정책과 모델 선택의 분리
 layout: 기능별 비교표
 assets: []
 ---
 
 ## 핵심 메시지
 
-사용자는 규칙 플러그인과 프리셋을 명시적으로 선택하고, 기존 코드에서 설정 초안을 추출하며, 같은 설정 체계에서 AI 어댑터를 교체할 수 있습니다.
+팀은 기존 코드에서 설정 초안을 얻어 규칙을 정하고, 같은 규칙 구성에서 모델 어댑터를 교체할 수 있다.
 
 ## 레이아웃 명세
 
-16:9 화면의 상단 22%에 제목과 핵심 메시지를 두고, 중앙 62%에 세 가지 확장 기능 비교표를 배치합니다. 하단 16%에는 `@aqtools/rules`의 기본 프리셋 다섯 가지를 한 줄로 정리합니다.
+16:9 화면 상단 20%에 제목과 핵심 메시지, 중앙 60%를 왼쪽 52% 설정 흐름과 오른쪽 48% 프리셋 목록으로 나누고, 하단 20%에 어댑터 선택을 둔다.
 
 ## 슬라이드 콘텐츠
 
 ### 규칙 등록, 설정 추출, 어댑터 교체
 
-| 확장 기능 | 사용 방식 |
+| 설정 단계 | 지정 항목 |
 | --- | --- |
-| 규칙과 프리셋 선택 | `plugins`로 규칙을 등록하고, `preset`으로 묶음을 켠 뒤 `rules`에서 개별 규칙과 옵션을 조정합니다. |
-| 코드 기반 설정 추출 | `aqlint extract-config` 또는 `aqfmt extract-config`로 기존 코드를 분석해 설정 초안과 근거 리포트를 생성합니다. |
-| 어댑터 교체 | 설정의 `ai.adapter` 항목을 `@aqtools/codex` 또는 `@aqtools/antigravity`로 지정해 실행 환경을 바꿉니다. |
+| 등록 → 묶음 활성화 → 개별 조정 | `plugins` → `preset` → `rules` |
+| 코드 관례 → 설정 초안 | `extract-config` |
 
-- `@aqtools/rules` 제공 프리셋 5개: `all`, `format-safe`, `format-recommended`, `format-tests`, `format-refactor`.
+| 프리셋 | 범위 |
+| --- | --- |
+| `all` | 전체 규칙 |
+| `format-safe` | 10개 |
+| `format-recommended` | 파일 스코프 21개 |
+| `format-tests` | 3개 |
+| `format-refactor` | 12개 |
+
+- `ai.adapter` · `@aqtools/codex` / `@aqtools/antigravity`
 
 ## 시각 및 데이터 슬롯
 
-- 설정 예시로 프리셋을 표기할 때는 `aquarius/format-recommended`처럼 네임스페이스를 붙입니다.
-- `extract-config`는 기본적으로 설정 JSON을 표준 출력에 미리 보여 주며, `--write` 옵션으로 기본 설정 파일에 저장할 수 있습니다.
-- 근거: `packages/rules/src/index.ts:40-48`, `packages/core/src/cli/extract-config.ts:32-46`.
+- 오른쪽 목록 위에 `@aqtools/rules` 프리셋 5종을 표기한다. 설정 예시에는 `aquarius/format-recommended`처럼 이름 공간을 붙인다.
+- 구현은 `packages/rules/src/index.ts`와 `packages/core/src/cli/extract-config.ts`에 있다. [최종 보고서 §3.1·§3.5](../../final-report-new/Aquarius_최종보고서_2020105627.md)
+
+## 발표 포인트(스피커 노트)
+
+- 플러그인을 등록해 규칙 후보를 가져오고, 프리셋을 고른 뒤 개별 옵션을 조정한다.
+- `aqlint extract-config`와 `aqfmt extract-config`는 표본 소스에 나타난 관례를 추론해 프리셋과 개별 옵션으로 압축한다.
+- 설정 초안은 기본적으로 표준 출력에 표시한다. 저장할 때는 `--write`를 사용한다.
+- 실행 모델은 `ai.adapter`에서 교체한다. 외부 저장소에서 관찰한 프리셋 선택의 한계는 27번에서 다룬다.

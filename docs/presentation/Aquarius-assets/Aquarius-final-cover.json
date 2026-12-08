@@ -1,0 +1,91 @@
+{
+  "random": "default",
+  "seed": "1ff636851056ae29",
+  "width": 2600,
+  "height": 1200,
+  "time": 4.875580083811656,
+  "color": "#5477C4",
+  "geometrySeed": "1ff636851056ae29",
+  "layers": [
+    {
+      "style": "refractedWave",
+      "params": {
+        "enabled": true,
+        "opacity": 1,
+        "transform": {
+          "translateX": 0,
+          "translateY": 0,
+          "rotation": 0,
+          "scale": 1
+        },
+        "speed": 0.1,
+        "softness": 0.35,
+        "intensity": 0.5,
+        "noise": 0.45,
+        "shape": 3,
+        "colors": [
+          "#E21BB0",
+          "#96CA36",
+          "#20CD3F",
+          "#254BFC",
+          "#5C2200",
+          "#C95432",
+          "#8D4DAF"
+        ],
+        "colorCount": 3
+      }
+    },
+    {
+      "style": "neuralNoise",
+      "params": {
+        "enabled": true,
+        "opacity": 0.5471561936894431,
+        "transform": {
+          "translateX": 0,
+          "translateY": 0,
+          "rotation": 0,
+          "scale": 1
+        },
+        "speed": 0.59,
+        "hue": 16,
+        "saturation": 1.08,
+        "iterations": 19,
+        "complexity": 2.7,
+        "distance": 1.19,
+        "brightness": 1.25,
+        "contrast": 0.81,
+        "color": "#0FD0F8",
+        "colorShiftSpeed": 1.85,
+        "vignette": 0.85
+      }
+    }
+  ],
+  "jobs": 4,
+  "upstream": "https://github.com/Northstrix/merucav/tree/b543416e23d5ccd5b6fa84628e483a16ae34c9ca",
+  "renderer": "merucav-cpu-v2",
+  "runtime": "v26.13.0",
+  "composite": "screen",
+  "stats": {
+    "low": 0.3139811800599098,
+    "high": 0.6771019004106521,
+    "neutralFallback": false,
+    "layers": [
+      {
+        "style": "refractedWave",
+        "sourceWidth": 2600,
+        "sourceHeight": 1200,
+        "nonFiniteValues": 0
+      },
+      {
+        "style": "neuralNoise",
+        "sourceWidth": 2600,
+        "sourceHeight": 1200,
+        "nonFiniteValues": 0
+      }
+    ]
+  },
+  "sha256": "7d015f3f203f2663e50e3af4938337e3bd662425b2e10ec8a86e7ab55746798d",
+  "sourceSha256": "160dccdc9b297a1383864088278d844fa8c0906af486cd94bc75fabc276800c9",
+  "image": "Aquarius-final-cover.png",
+  "licenseNotice": "../../scripts/vendor/NOTICE.md"
+}
